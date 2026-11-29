@@ -1,0 +1,68 @@
+---
+const { title = "VHACK --- VARSITY HACKATHON" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{title}</title>
+</head>
+ <body>
+  <nav>
+   <a href="/">Home</a>
+   <a href="/about">About</a>
+  </nav>
+
+
+  <main>
+    <slot />
+  </main>
+
+  <footer>
+   <p>VHACK --- VARSITY HACKATHON | CS Society USM</p>
+  </footer>
+ </body>
+</html>
+ 
+<style>
+ body {
+   font-family: system-ui, sans-serif;
+   margin: 0;
+   display: flex;
+   flex-direction: column;
+   min-height: 100vh;
+   background-color: #0f172a;
+  color: #f8fafc;
+ }
+ nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.25rem 2rem;
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
+ }
+ nav a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+ }
+ nav a:hover {
+  text-decoration: underline;
+ }
+ main {
+   flex: 1;
+   max-width: 800px;
+   width: 100%;
+   margin: 0 auto;
+   padding: 3rem 1.5rem;
+ }
+ footer {
+   text-align: center;
+   padding: 1.5rem;
+   background-color: #1e293b;
+   color: #94a3b8;
+   font-size: 0.9rem;
+ }
+</style>
