@@ -1,0 +1,54 @@
+---
+import breakTheCode from '../assets/break-the-code.png';
+import '../styles/global.css';
+
+const { title } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const navLinkBase =
+  'rounded-lg px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body
+    class="min-h-screen flex flex-col bg-slate-950 bg-top bg-no-repeat bg-[length:100%_auto] text-slate-100"
+    style={`background-image: url("${breakTheCode.src}")`}
+  >
+    <header class="border-b border-slate-800 bg-slate-950">
+      <nav aria-label="Main navigation" class="mx-auto flex max-w-6xl gap-2 px-6 py-3">
+        <a
+          href="/"
+          aria-current={currentPath === '/' ? 'page' : undefined}
+          class={`${navLinkBase} ${
+            currentPath === '/'
+              ? 'bg-cyan-400 text-slate-950'
+              : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+          }`}
+        >
+          Home
+        </a>
+        <a
+          href="/about"
+          aria-current={currentPath === '/about' ? 'page' : undefined}
+          class={`${navLinkBase} ${
+            currentPath === '/about'
+              ? 'bg-cyan-400 text-slate-950'
+              : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+          }`}
+        >
+          About
+        </a>
+      </nav>
+    </header>
+    <main class="flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <slot />
+    </main>
+    <footer class="p-6 text-center text-sm text-slate-400">
+      © 2026 CodeNight (a fictional event)
+    </footer>
+  </body>
+</html>
