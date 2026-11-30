@@ -1,0 +1,103 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "ULALA 2027 is coming soon." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  
+  <body>
+    <nav>
+      <a href="/" class="brand">ULALA 2027</a>
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p>© 2027 ULALA · A USM CSS event (fictional)</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b1020;
+    --fg: #e8ecf8;
+    --accent: #6c8cff;
+  }
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, sans-serif;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #ffffff22;
+  }
+  
+  nav a { color: var(--fg); text-decoration: none; }
+  .brand { font-weight: 700; letter-spacing: 0.05em; }
+  .links { display: flex; gap: 1.5rem; }
+  .links a:hover { color: var(--accent); }
+  
+  main {
+    flex: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+  
+  footer {
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+  
+  .tagline{
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-top: 1rem;
+    margin-bottom: 2rem;  
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  
+  .btn:hover { filter: brightness(1.1); }
+</style>
