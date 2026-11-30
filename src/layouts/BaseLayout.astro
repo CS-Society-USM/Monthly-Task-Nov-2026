@@ -1,0 +1,359 @@
+
+---
+import '../styles/global.css';
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
+const isAbout = currentPath.startsWith('/about');
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+  />
+
+  <title>.</title>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar-wrapper" id="navbar">
+    <nav class="navbar">
+      <div class="nav-group nav-left">
+        <a href="/" class:list={{ active: isHome }}>HOME</a>
+        <a href="/about" class:list={{ active: isAbout }}>ABOUT</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="page-layer">
+    <slot />
+  </main>
+
+  <!-- FOOTER REVEAL SPACE -->
+  <div class="footer-scroll-space"></div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+
+    <div class="footer-background"></div>
+
+    <div class="footer-content">
+
+      <div class="footer-information">
+
+        <!-- LEFT CARD -->
+        <section class="footer-brand-card">
+        </section>
+
+        <!-- RIGHT CARD -->
+        <section class="footer-social-card" id="follow-us">
+
+          <div class="social-heading">
+            <h3>FOLLOW US</h3>
+          </div>
+
+          <div class="social-links">
+
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+          </div>
+
+          <div class="footer-divider"></div>
+
+        </section>
+
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="footer-copyright">
+        <p>
+          © 2026 USM Computer Science Society, Universiti Sains Malaysia
+        </p>
+
+        <p>
+          Disclaimer: All contents, intellectual properties and copyright
+          reserved to Universiti Sains Malaysia (USM).
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button
+    class="gsap-back-top"
+    id="gsapBackTop"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+
+    <span class="back-top-glow"></span>
+    <span class="back-top-ring"></span>
+
+    <span class="back-top-icon">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 19V5M5 12L12 5L19 12"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </span>
+
+    <span class="back-top-label">BACK TO TOP</span>
+
+  </button>
+
+  <!-- GSAP -->
+  <script>
+    import gsap from 'gsap';
+
+    const navbar = document.querySelector('#navbar');
+    const floatingButton = document.querySelector('#gsapBackTop');
+    const footerButton = document.querySelector('#footerBackTop');
+
+    /* NAVBAR SCROLL */
+    function updateNavbar() {
+      navbar?.classList.toggle('scrolled', window.scrollY > 40);
+    }
+
+    window.addEventListener('scroll', updateNavbar, {
+      passive: true
+    });
+
+    updateNavbar();
+
+    /* FLOATING BUTTON */
+    if (floatingButton) {
+
+      const arrow = floatingButton.querySelector('.back-top-icon');
+      const label = floatingButton.querySelector('.back-top-label');
+      const glow = floatingButton.querySelector('.back-top-glow');
+      const ring = floatingButton.querySelector('.back-top-ring');
+
+      let isVisible = false;
+
+      gsap.set(floatingButton, {
+        autoAlpha: 0,
+        scale: 0.5,
+        x: 35
+      });
+
+      if (label) {
+        gsap.set(label, {
+          autoAlpha: 0,
+          x: 12
+        });
+      }
+
+      /* ROTATING RING */
+      if (ring) {
+        gsap.to(ring, {
+          rotation: 360,
+          duration: 12,
+          repeat: -1,
+          ease: 'none'
+        });
+      }
+
+      /* GLOW PULSE */
+      if (glow) {
+        gsap.to(glow, {
+          scale: 1.25,
+          opacity: 1,
+          duration: 2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+
+      /* SHOW BUTTON AFTER SCROLLING */
+      function updateButton() {
+        const shouldShow = window.scrollY > 300;
+
+        if (shouldShow && !isVisible) {
+          isVisible = true;
+
+          gsap.to(floatingButton, {
+            autoAlpha: 1,
+            scale: 1,
+            x: 0,
+            duration: 0.8,
+            ease: 'back.out(1.8)',
+            overwrite: true
+          });
+        }
+
+        if (!shouldShow && isVisible) {
+          isVisible = false;
+
+          gsap.to(floatingButton, {
+            autoAlpha: 0,
+            scale: 0.5,
+            x: 35,
+            duration: 0.4,
+            ease: 'power2.in',
+            overwrite: true
+          });
+        }
+      }
+
+      window.addEventListener('scroll', updateButton, {
+        passive: true
+      });
+
+      updateButton();
+
+      /* HOVER IN */
+      floatingButton.addEventListener('mouseenter', () => {
+
+        gsap.to(floatingButton, {
+          scale: 1.15,
+          duration: 0.35,
+          ease: 'back.out(2)'
+        });
+
+        if (arrow) {
+          gsap.to(arrow, {
+            y: -5,
+            duration: 0.3,
+            ease: 'power2.out'
+          });
+        }
+
+        if (label) {
+          gsap.to(label, {
+            autoAlpha: 1,
+            x: 0,
+            duration: 0.35,
+            ease: 'power3.out'
+          });
+        }
+
+        if (glow) {
+          gsap.to(glow, {
+            scale: 1.65,
+            opacity: 1,
+            duration: 0.4
+          });
+        }
+      });
+
+      /* HOVER OUT */
+      floatingButton.addEventListener('mouseleave', () => {
+
+        gsap.to(floatingButton, {
+          scale: 1,
+          duration: 0.4,
+          ease: 'power3.out'
+        });
+
+        if (arrow) {
+          gsap.to(arrow, {
+            y: 0,
+            duration: 0.3
+          });
+        }
+
+        if (label) {
+          gsap.to(label, {
+            autoAlpha: 0,
+            x: 12,
+            duration: 0.25
+          });
+        }
+
+        if (glow) {
+          gsap.to(glow, {
+            scale: 1,
+            opacity: 0.7,
+            duration: 0.4
+          });
+        }
+      });
+
+      /* CLICK */
+      floatingButton.addEventListener('click', () => {
+
+        gsap.timeline()
+          .to(floatingButton, {
+            scale: 0.82,
+            duration: 0.12
+          })
+          .to(floatingButton, {
+            scale: 1,
+            duration: 0.55,
+            ease: 'elastic.out(1, 0.35)'
+          });
+
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    /* FOOTER BACK TO TOP */
+    footerButton?.addEventListener('click', (event) => {
+      event.preventDefault();
+
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+
+</body>
+</html>

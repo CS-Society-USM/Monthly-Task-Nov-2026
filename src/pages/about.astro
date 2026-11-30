@@ -1,0 +1,886 @@
+
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <main class="about-page">
+
+    <!-- SECTION 1: ABOUT INTRO -->
+    <section class="about-hero">
+      <div class="about-hero-content">
+
+        <span class="about-eyebrow reveal">
+          GET TO KNOW US
+        </span>
+
+        <h1 class="about-title reveal">
+          MORE THAN<br />
+          <span>JUST TECHNOLOGY.</span>
+        </h1>
+
+        <p class="about-intro reveal">
+          We are a community of curious minds, creative thinkers
+          and technology enthusiasts shaping ideas into possibilities.
+        </p>
+
+        <div class="about-scroll-indicator reveal">
+          <span class="scroll-line"></span>
+          SCROLL TO EXPLORE
+        </div>
+
+      </div>
+
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+
+      <span class="hero-decoration">01</span>
+    </section>
+
+
+    <!-- SECTION 2: WHAT WE'RE ABOUT -->
+    <section class="about-focus-section">
+
+      <div class="focus-heading">
+        <div>
+          <span class="section-label">WHAT WE'RE ABOUT / 02</span>
+
+          <h2>
+            Different minds.<br />
+            <span>Shared curiosity.</span>
+          </h2>
+        </div>
+
+        <p class="focus-side-text">
+          Technology is only part of the story.
+          The real value comes from what we
+          explore and create together.
+        </p>
+      </div>
+
+      <div class="focus-list">
+
+        <article class="focus-row">
+          <div class="focus-row-number">01</div>
+
+          <div class="focus-row-main">
+            <h3>Explore</h3>
+            <p>
+              Stay curious. Discover new ideas, technologies
+              and perspectives beyond the classroom.
+            </p>
+          </div>
+
+          <span class="focus-row-arrow">↗</span>
+        </article>
+
+        <article class="focus-row">
+          <div class="focus-row-number">02</div>
+
+          <div class="focus-row-main">
+            <h3>Create</h3>
+            <p>
+              Turn curiosity into something tangible through
+              experimentation, creativity and problem-solving.
+            </p>
+          </div>
+
+          <span class="focus-row-arrow">↗</span>
+        </article>
+
+        <article class="focus-row">
+          <div class="focus-row-number">03</div>
+
+          <div class="focus-row-main">
+            <h3>Connect</h3>
+            <p>
+              Meet people with different ideas, exchange knowledge
+              and learn from one another.
+            </p>
+          </div>
+
+          <span class="focus-row-arrow">↗</span>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION 3: ACTIVITY CARDS -->
+    <section class="about-activities">
+
+      <div class="section-heading reveal">
+        <span class="about-eyebrow">WHAT WE DO</span>
+
+        <h2>
+          Explore. Create.<br />
+          <span>Connect.</span>
+        </h2>
+
+        <p>
+          Creating opportunities to learn, experiment and grow
+          through technology and collaboration.
+        </p>
+      </div>
+
+      <div class="activity-grid">
+
+        <article class="activity-card reveal-card">
+          <span class="card-number">01 / LEARN</span>
+
+          <div class="activity-icon">
+            <i class="bi bi-code-slash"></i>
+          </div>
+
+          <h3>Learn &amp; Discover</h3>
+
+          <p>
+            Explore new technologies, develop technical knowledge
+            and build practical skills through learning experiences.
+          </p>
+
+          <span class="card-arrow">
+            <i class="bi bi-arrow-up-right"></i>
+          </span>
+        </article>
+
+        <article class="activity-card reveal-card">
+          <span class="card-number">02 / CREATE</span>
+
+          <div class="activity-icon">
+            <i class="bi bi-lightbulb"></i>
+          </div>
+
+          <h3>Create &amp; Innovate</h3>
+
+          <p>
+            Turn ideas into meaningful projects through creativity,
+            experimentation and problem-solving.
+          </p>
+
+          <span class="card-arrow">
+            <i class="bi bi-arrow-up-right"></i>
+          </span>
+        </article>
+
+        <article class="activity-card reveal-card">
+          <span class="card-number">03 / CONNECT</span>
+
+          <div class="activity-icon">
+            <i class="bi bi-people"></i>
+          </div>
+
+          <h3>Connect &amp; Collaborate</h3>
+
+          <p>
+            Build connections, exchange perspectives and grow
+            together with a community that shares the same passion.
+          </p>
+
+          <span class="card-arrow">
+            <i class="bi bi-arrow-up-right"></i>
+          </span>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- GSAP ANIMATIONS -->
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // HERO ENTRANCE
+    const heroTimeline = gsap.timeline({
+      defaults: {
+        ease: 'power3.out'
+      }
+    });
+
+    heroTimeline
+      .from('.about-hero .reveal', {
+        y: 35,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.16
+      })
+      .from('.hero-orbit', {
+        scale: 0.7,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.2
+      }, '-=0.7');
+
+
+    // SECTION 2: HEADING REVEAL
+    gsap.from('.focus-heading > *', {
+      y: 45,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.18,
+      ease: 'power3.out',
+
+      scrollTrigger: {
+        trigger: '.about-focus-section',
+        start: 'top 72%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+
+    // SECTION 2: ROW REVEALS
+    const focusRows = gsap.utils.toArray('.focus-row');
+
+    focusRows.forEach((row) => {
+      const number = row.querySelector('.focus-row-number');
+      const content = row.querySelector('.focus-row-main');
+      const arrow = row.querySelector('.focus-row-arrow');
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: row,
+          start: 'top 86%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+
+      timeline
+        .from(number, {
+          opacity: 0,
+          x: -25,
+          duration: 0.55,
+          ease: 'power2.out'
+        })
+        .from(content, {
+          opacity: 0,
+          y: 30,
+          duration: 0.75,
+          ease: 'power3.out'
+        }, '-=0.25')
+        .from(arrow, {
+          opacity: 0,
+          x: -12,
+          duration: 0.5
+        }, '-=0.4');
+    });
+
+
+    // SECTION 3: HEADING REVEAL
+    gsap.from('.section-heading > *', {
+      y: 45,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.15,
+      ease: 'power3.out',
+
+      scrollTrigger: {
+        trigger: '.about-activities',
+        start: 'top 75%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+
+    // SECTION 3: STAGGERED CARD REVEAL
+    gsap.from('.reveal-card', {
+      y: 75,
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.85,
+      stagger: 0.18,
+      ease: 'power3.out',
+
+      scrollTrigger: {
+        trigger: '.activity-grid',
+        start: 'top 82%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
+
+    // ACTIVITY CARD HOVER
+    document.querySelectorAll('.activity-card').forEach((card) => {
+      const icon = card.querySelector('.activity-icon');
+      const arrow = card.querySelector('.card-arrow');
+
+      card.addEventListener('mouseenter', () => {
+        gsap.to(card, {
+          y: -10,
+          duration: 0.35,
+          ease: 'power2.out'
+        });
+
+        gsap.to(icon, {
+          rotate: -8,
+          scale: 1.12,
+          duration: 0.35,
+          ease: 'back.out(2)'
+        });
+
+        gsap.to(arrow, {
+          x: 4,
+          y: -4,
+          duration: 0.3
+        });
+      });
+
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, {
+          y: 0,
+          duration: 0.35,
+          ease: 'power2.out'
+        });
+
+        gsap.to(icon, {
+          rotate: 0,
+          scale: 1,
+          duration: 0.35
+        });
+
+        gsap.to(arrow, {
+          x: 0,
+          y: 0,
+          duration: 0.3
+        });
+      });
+    });
+
+
+    // SECTION 2: ROW HOVER
+    focusRows.forEach((row) => {
+      const arrow = row.querySelector('.focus-row-arrow');
+
+      row.addEventListener('mouseenter', () => {
+        gsap.to(row, {
+          paddingLeft: 18,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+
+        gsap.to(arrow, {
+          x: 5,
+          y: -5,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      });
+
+      row.addEventListener('mouseleave', () => {
+        gsap.to(row, {
+          paddingLeft: 0,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+
+        gsap.to(arrow, {
+          x: 0,
+          y: 0,
+          duration: 0.3
+        });
+      });
+    });
+
+  </script>
+
+</BaseLayout>
+
+
+<style>
+  /* =====================================
+     ABOUT PAGE BASE
+  ===================================== */
+
+  .about-page {
+    width: 100%;
+    min-height: 100vh;
+    overflow: clip;
+    color: #fff;
+
+    /* EXISTING BACKGROUND IMAGE */
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  .about-page section {
+    position: relative;
+    width: 100%;
+  }
+
+  .about-eyebrow {
+    display: inline-block;
+    color: #c4adff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+
+  /* =====================================
+     SECTION 1: HERO
+  ===================================== */
+
+  .about-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 140px 24px 100px;
+    text-align: center;
+
+    background: transparent;
+  }
+
+  .about-hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(1100px, 100%);
+  }
+
+  .about-title {
+    margin-top: 25px;
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 800;
+    line-height: .98;
+    letter-spacing: -.075em;
+    color: #fff;
+  }
+
+  .about-title span {
+    color: transparent;
+    background: linear-gradient(
+      100deg,
+      #ffffff,
+      #c2a5ff 50%,
+      #76dcff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+
+  .about-intro {
+    max-width: 570px;
+    margin: 25px auto 0;
+    color: rgba(235, 233, 248, .8);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .about-scroll-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 55px;
+    color: rgba(235, 230, 255, .65);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .scroll-line {
+    width: 35px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #a78bfa
+    );
+  }
+
+  .hero-orbit {
+    position: absolute;
+    z-index: 0;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(167, 139, 250, .13);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .orbit-one {
+    top: 12%;
+    right: -180px;
+  }
+
+  .orbit-two {
+    bottom: -240px;
+    left: -160px;
+    width: 500px;
+    height: 500px;
+    border-color: rgba(65, 202, 255, .12);
+  }
+
+  .hero-decoration {
+    position: absolute;
+    right: 5%;
+    bottom: 8%;
+    color: rgba(255,255,255,.12);
+    font-size: 100px;
+    font-weight: 800;
+    letter-spacing: -8px;
+  }
+
+
+  /* =====================================
+     SECTION 2: WHAT WE'RE ABOUT
+  ===================================== */
+
+  .about-focus-section {
+    padding: 125px 8% 145px;
+    background: rgba(245, 243, 252, .78);
+    border-top: 1px solid rgba(60, 45, 100, .08);
+    border-bottom: 1px solid rgba(60, 45, 100, .08);
+    color: #17152b;
+  }
+
+  .focus-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 45px;
+    width: min(1120px, 100%);
+    margin: 0 auto 75px;
+  }
+
+  .section-label {
+    color: #8064c7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .focus-heading h2 {
+    margin-top: 20px;
+    color: #211e35;
+    font-size: clamp(38px, 5.6vw, 70px);
+    font-weight: 650;
+    letter-spacing: -.065em;
+    line-height: 1.04;
+  }
+
+  .focus-heading h2 span {
+    color: #8b6be8;
+  }
+
+  .focus-side-text {
+    max-width: 275px;
+    padding-bottom: 7px;
+    color: #68647b;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .focus-list {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    border-top: 1px solid rgba(35, 30, 60, .2);
+  }
+
+  .focus-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 40px;
+    align-items: center;
+    gap: 25px;
+    min-height: 150px;
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(35, 30, 60, .2);
+    cursor: default;
+  }
+
+  .focus-row-number {
+    color: #8b6be8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .focus-row-main {
+    display: grid;
+    grid-template-columns: minmax(180px, .8fr) 1fr;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .focus-row-main h3 {
+    color: #211e35;
+    font-size: clamp(25px, 3.2vw, 40px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    transition: color .3s ease;
+  }
+
+  .focus-row:hover .focus-row-main h3 {
+    color: #8064c7;
+  }
+
+  .focus-row-main p {
+    max-width: 390px;
+    color: #68647b;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .focus-row-arrow {
+    color: #8064c7;
+    font-size: 22px;
+    text-align: right;
+  }
+
+
+  /* =====================================
+     SECTION 3: ACTIVITY CARDS
+  ===================================== */
+
+  .about-activities {
+    padding: 120px 7% 140px;
+    background: rgba(255,255,255,.035);
+    border-top: 1px solid rgba(255,255,255,.09);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+
+  .section-heading {
+    max-width: 650px;
+    margin: 0 auto 65px;
+    text-align: center;
+  }
+
+  .section-heading h2 {
+    margin-top: 20px;
+    color: #fff;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.06em;
+  }
+
+  .section-heading h2 span {
+    color: transparent;
+    background: linear-gradient(
+      100deg,
+      #ffffff,
+      #c2a5ff 50%,
+      #76dcff
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+
+  .section-heading p {
+    max-width: 470px;
+    margin: 20px auto 0;
+    color: rgba(235,233,248,.7);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .activity-grid {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .activity-card {
+    position: relative;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 27px;
+    border: 1px solid rgba(205, 190, 255, .2);
+    border-radius: 22px;
+
+    background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.105),
+      rgba(255,255,255,.035)
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+      0 12px 35px rgba(0,0,0,.12),
+      inset 0 1px 0 rgba(255,255,255,.1);
+
+    transition:
+      border-color .35s ease,
+      background .35s ease,
+      box-shadow .35s ease;
+  }
+
+  .activity-card:hover {
+    border-color: rgba(177, 145, 255, .65);
+
+    background: linear-gradient(
+      145deg,
+      rgba(151,112,255,.16),
+      rgba(255,255,255,.055)
+    );
+
+    box-shadow:
+      0 20px 45px rgba(75, 45, 150, .2),
+      inset 0 1px 0 rgba(255,255,255,.15);
+  }
+
+  .card-number {
+    color: rgba(220,210,255,.55);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .activity-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin: 28px 0 22px;
+    border: 1px solid rgba(184,155,255,.35);
+    border-radius: 15px;
+    background: rgba(150,115,255,.12);
+    color: #c6afff;
+    font-size: 22px;
+  }
+
+  .activity-card h3 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+  }
+
+  .activity-card p {
+    margin-top: 12px;
+    color: rgba(235,233,248,.68);
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .card-arrow {
+    position: absolute;
+    top: 27px;
+    right: 27px;
+    color: rgba(210,195,255,.7);
+    font-size: 17px;
+  }
+
+
+  /* =====================================
+     RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 850px) {
+
+    .activity-grid {
+      grid-template-columns: 1fr;
+      max-width: 540px;
+    }
+
+    .activity-card {
+      min-height: 270px;
+    }
+
+    .about-activities {
+      padding: 90px 6%;
+    }
+
+    .about-focus-section {
+      padding: 90px 6%;
+    }
+
+    .focus-heading {
+      gap: 28px;
+    }
+
+    .focus-row-main {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+  }
+
+
+  @media (max-width: 600px) {
+
+    .about-hero {
+      min-height: 90svh;
+      padding: 120px 22px 80px;
+    }
+
+    .about-title {
+      font-size: clamp(39px, 11vw, 62px);
+    }
+
+    .about-intro {
+      font-size: 12px;
+    }
+
+    .about-scroll-indicator {
+      margin-top: 40px;
+    }
+
+    .hero-decoration {
+      font-size: 65px;
+    }
+
+    .focus-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 45px;
+    }
+
+    .focus-side-text {
+      max-width: 390px;
+    }
+
+    .focus-row {
+      grid-template-columns: 35px 1fr 22px;
+      gap: 12px;
+      min-height: 145px;
+    }
+
+    .focus-row-main {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .focus-row-main h3 {
+      font-size: 27px;
+    }
+
+    .focus-row-main p,
+    .section-heading p {
+      font-size: 12px;
+    }
+
+    .activity-card {
+      min-height: 265px;
+      padding: 25px 23px;
+    }
+  }
+
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
+
+</style>
